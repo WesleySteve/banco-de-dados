@@ -1,0 +1,42 @@
+version: "3.5"
+
+services:
+  staging:
+    container_name: staging-postgres
+    image: postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB_STAGING}
+      POSTGRES_USER: ${POSTGRES_USER_STAGING}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD_STAGING}
+      PGDATA: /data/postgres
+    volumes:
+      - staging:/data/postgres
+    ports:
+      - "5533:5432"
+    networks:
+      - postgres
+    restart: unless-stopped
+
+  dw:
+    container_name: dw-postgres
+    image: postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB_DW}
+      POSTGRES_USER: ${POSTGRES_USER_DW}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD_DW}
+      PGDATA: /data/postgres
+    volumes:
+      - dw:/data/postgres
+    ports:
+      - "5633:5432"
+    networks:
+      - postgres
+    restart: unless-stopped
+
+networks:
+  postgres:
+    driver: bridge
+
+volumes:
+  staging:
+  dw:
